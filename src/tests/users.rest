@@ -4,8 +4,8 @@ Content-Type: application/json
 
 {
   "name": {
-    "firstName": "Qwwert",
-    "lastName": "ASD"
+    "first": "Qwwert",
+    "last": "ASD"
   },
   "address": {
     "street": "Stroitelej",
@@ -25,3 +25,52 @@ Content-Type: application/json
   "isAdmin": false,
   "password": "123456bB!"
 }
+
+
+### get Token
+POST http://localhost:8050/api/v1/users/login
+Content-Type: application/json
+
+{
+  "email": "aa@abc.com",
+  "password": "123456bB!"
+}
+
+
+### 2. My profile
+GET http://localhost:8050/api/v1/users/6b27cb7de18c6255ba690526
+Authorization: Bearer <token>
+
+### 3. Become bussines
+PATCH http://localhost:8050/api/v1/users/<id>
+Authorization: Bearer <token>
+
+### 4. Create card
+POST http://localhost:8050/api/v1/cards
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "title": "My card",
+  "subtitle": "My first card",
+  "description": "Test card",
+  "phone": "0524720544",
+  "email": "aa@abc.com",
+  "web": "https://example.com",
+  "address": {
+    "street": "Stroitelej",
+    "city": "Tel-Aviv",
+    "country": "Israel",
+    "state": "center",
+    "houseNumber": 3,
+    "zipCode": 12345
+  },
+  "image": {
+    "alt": "card image",
+    "url": "https://picsum.photos/200/300"
+  }
+}
+
+### 5. My cards
+GET http://localhost:8050/api/v1/cards/my-cards
+Authorization: Bearer <token>
